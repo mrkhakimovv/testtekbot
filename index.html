@@ -1,0 +1,76 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Test Tekshiruvchi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" role="application" aria-labelledby="app-title">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Ma'lumotlar">
+      <div class="brand">
+        <div class="logo">WT</div>
+        <div>
+          <h1 id="app-title">Wissen Test</h1>
+          <div class="p-muted">JavaScript bilan ishlaydigan test tekshiruvchi</div>
+        </div>
+      </div>
+
+      <div class="info">
+        <div>Savollar: <b id="total-q">0</b></div>
+        <div class="meta">Joriy savol: <span id="current-q">0</span></div>
+
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress" title="Progress">
+            <span id="prog-bar" style="width:0%"></span>
+          </div>
+        </div>
+
+        <div class="meta" style="margin-top:14px">
+          Yuqori natija: <b id="best-score">0 / 0</b>
+        </div>
+
+        <div style="margin-top:18px">
+          <button id="reset-btn" class="btn btn-ghost small" type="button">Yuqori natijani o'chirish</button>
+        </div>
+
+        <div class="footer">Fayllarni bir joyga qo'ying va index.html oching.</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main" aria-live="polite">
+      <div class="top-row">
+        <div class="timer" id="timer">—</div>
+        <div>
+          <button id="prev" class="btn btn-ghost small">Oldingi</button>
+          <button id="next" class="btn btn-ghost small">Keyingi</button>
+          <button id="submit" class="btn btn-primary small">Natijani ko'rsat</button>
+        </div>
+      </div>
+
+      <section class="question-card" id="question-area">
+        <p class="q-text" id="q-text">Savol yuklanmoqda...</p>
+        <div class="options" id="options" role="list"></div>
+
+        <div class="controls">
+          <div class="meta" id="hint"> </div>
+        </div>
+      </section>
+
+      <div class="result" id="result" hidden>
+        <div id="score-text"></div>
+        <div id="detailed"></div>
+        <div style="margin-top:10px">
+          <button id="try-again" class="btn btn-primary small">Yana bir marta</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

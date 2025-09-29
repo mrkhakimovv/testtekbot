@@ -1,0 +1,143 @@
+/* style.css
+   Alphabetic order: css first
+   Zamonaviy, toza va responsiv dizayn */
+:root{
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --primary: #4361ee;
+  --muted: #6b7280;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(20,24,40,0.08);
+  --glass: rgba(255,255,255,0.6);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:#0f172a;
+}
+
+/* Container */
+.app {
+  width:100%;
+  max-width:940px;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns: 360px 1fr;
+  gap:0;
+  min-height:520px;
+}
+
+/* Sidebar */
+.sidebar{
+  padding:24px;
+  background: linear-gradient(180deg, rgba(67,97,238,0.06), rgba(67,97,238,0.02));
+  border-right:1px solid rgba(15,23,42,0.03);
+}
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:18px;
+}
+.logo{
+  width:46px;
+  height:46px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),#6d28d9);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+}
+h1{font-size:18px;margin:0}
+.p-muted{color:var(--muted);font-size:13px;margin-top:6px}
+
+/* Info */
+.info{margin-top:18px;font-size:14px}
+.info b{display:block;font-size:22px;margin-top:6px}
+.meta{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* Progress */
+.progress-wrap{margin-top:20px}
+.progress{
+  width:100%;
+  height:10px;
+  background:rgba(15,23,42,0.06);
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress > span{
+  display:block;height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--primary),#7c3aed);
+  border-radius:999px;
+  transition:width .35s ease;
+}
+
+/* Main area */
+.main{padding:28px;display:flex;flex-direction:column;gap:18px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.timer{font-weight:600;color:var(--muted)}
+.question-card{
+  background:var(--glass);
+  padding:18px;border-radius:12px;backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(16,24,40,0.04);
+}
+.q-text{font-size:18px;margin:0 0 10px 0}
+.options{display:grid;gap:10px}
+.option{
+  border:1px solid rgba(15,23,42,0.06);
+  padding:12px;border-radius:10px;cursor:pointer;
+  display:flex;align-items:center;gap:12px;
+  transition:all .15s ease;
+}
+.option:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(16,24,40,0.06)}
+.option input{appearance:none;width:18px;height:18px;border-radius:4px;border:2px solid rgba(15,23,42,0.1)}
+.option.selected{border-color:rgba(154, 13, 135, 0.55);background:rgba(67,97,238,0.06)}
+.option.correct{border-color:var(--success);background:rgba(16,185,129,0.06)}
+.option.wrong{border-color:var(--danger);background:rgba(239,68,68,0.06);opacity:0.95}
+
+.controls{
+  display:flex;gap:10px;align-items:center;
+  margin-top:12px;
+}
+.btn{
+  padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600;
+  box-shadow:none;
+}
+.btn-primary{background:var(--primary);color:white}
+.btn-ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);color:var(--muted)}
+.small{padding:8px 10px;font-size:14px}
+
+/* Result */
+.result{
+  margin-top:8px;padding:14px;border-radius:10px;border:1px dashed rgba(15,23,42,0.04);
+  background:linear-gradient(180deg, rgba(99,102,241,0.03), transparent);
+}
+.result b{font-size:20px}
+
+/* Footer */
+.footer{margin-top:auto;font-size:13px;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:880px){
+  .app{grid-template-columns:1fr;max-width:760px}
+  .sidebar{order:2;border-right:0;border-top:1px solid rgba(15,23,42,0.03)}
+  .main{order:1}
+}
